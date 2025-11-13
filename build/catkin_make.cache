@@ -1,0 +1,2 @@
+iwr_raw_rosnode/mmWave
+-DCATKIN_DEVEL_PREFIX=/home/arik/rosattempt/devel -DCMAKE_INSTALL_PREFIX=/home/arik/rosattempt/install -G Unix Makefiles

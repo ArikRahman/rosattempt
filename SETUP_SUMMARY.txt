@@ -1,0 +1,162 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║         Raspberry Pi 5 + IWR1443 + DCA1000 Ethernet Setup                 ║
+║                                                                            ║
+║  Complete documentation & automation created for your system              ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+�� NEW FILES CREATED:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+AUTOMATION SCRIPTS (executable bash scripts):
+  ✓ setup_ethernet.sh           → Automated network configuration
+  ✓ diagnose_ethernet.sh        → Network diagnostics & troubleshooting
+  ✓ verify_setup.sh             → Complete system verification
+
+DOCUMENTATION (markdown guides):
+  ✓ README_ETHERNET_SETUP.md    → 📌 START HERE (main guide)
+  ✓ ETHERNET_SETUP.md           → Detailed network configuration
+  ✓ ETHERNET_RPi_TROUBLESHOOTING.md → RPi-specific troubleshooting
+  ✓ QUICK_REFERENCE.md          → Command cheatsheet & quick lookup
+  ✓ INDEX.md                    → This documentation index
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ QUICK START (5 MINUTES):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. Run automated setup:
+     $ cd ~/rosattempt
+     $ sudo ./setup_ethernet.sh
+
+  2. Verify everything works:
+     $ ./verify_setup.sh
+
+  3. Test connection:
+     $ ping 192.168.33.180
+
+  4. Build and run:
+     $ source devel/setup.bash
+     $ roslaunch mmWave radar_rd_fft_viz.launch
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🌐 NETWORK CONFIGURATION:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Raspberry Pi 5:    192.168.33.30    (your host)
+  DCA1000 EVM:       192.168.33.180   (radar capture device)
+  
+  UDP Ports:
+  - 4096  (command socket)
+  - 4098  (radar data socket)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔌 HARDWARE CONNECTIONS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Raspberry Pi 5
+  ├── Ethernet (eth0) ─────────────→ DCA1000 Ethernet Port
+  ├── USB (ttyACM0) ──────────────→ IWR1443 Command Interface
+  └── USB (ttyACM1) ──────────────→ DCA1000 LVDS Data Interface
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ VERIFICATION CHECKLIST:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  After running setup, verify these work:
+  
+  □ Ethernet cable connected        → ping 192.168.33.180
+  □ Static IP configured            → ip addr show eth0
+  □ Serial ports detected           → ls -la /dev/ttyACM*
+  □ DCA1000 accessible              → ./diagnose_ethernet.sh
+  □ System ready for ROS            → ./verify_setup.sh
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📖 WHICH FILE TO READ?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  For:                          Read:
+  ────────────────────────────  ──────────────────────────────────
+  Overall understanding         README_ETHERNET_SETUP.md (👈 start here)
+  Step-by-step instructions     ETHERNET_SETUP.md
+  Quick reference               QUICK_REFERENCE.md
+  RPi-specific problems         ETHERNET_RPi_TROUBLESHOOTING.md
+  Command cheatsheet            QUICK_REFERENCE.md
+  Network diagnostics           diagnose_ethernet.sh
+  Documentation index           INDEX.md
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔧 COMMON COMMANDS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Setup & Diagnostics:
+  $ sudo ./setup_ethernet.sh           # Auto-configure network
+  $ ./verify_setup.sh                  # Check if ready
+  $ ./diagnose_ethernet.sh             # Detailed diagnostics
+
+  Network Testing:
+  $ ping 192.168.33.180                # Test DCA1000
+  $ ethtool eth0                       # Check link status
+  $ ip addr show eth0                  # Show IP configuration
+
+  ROS:
+  $ source ~/rosattempt/devel/setup.bash
+  $ roslaunch mmWave radar_rd_fft_viz.launch xwr_cmd_tty:=/dev/ttyACM0 xwr_radar_cfg:=14xx/indoor_human_rcs
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚨 QUICK TROUBLESHOOTING:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  "Cannot ping DCA1000"
+  → Check ethernet cable
+  → Run: sudo ./setup_ethernet.sh
+  → Verify DCA1000 IP is 192.168.33.180
+
+  "Serial ports not found"
+  → Check USB cable to IWR1443
+  → Try different USB port
+  → Run: dmesg | tail -20
+
+  "Network drops after reboot"
+  → Config not persistent
+  → Verify /etc/netplan/01-netcfg.yaml exists
+  → Run: sudo netplan apply
+
+  "ROS won't start"
+  → Run: ./verify_setup.sh
+  → Check: source devel/setup.bash worked
+  → Verify: IWR1443 and DCA1000 connected
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📍 ALL FILES LOCATED IN:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ~/rosattempt/
+
+  Key files:
+  - setup_ethernet.sh
+  - verify_setup.sh
+  - diagnose_ethernet.sh
+  - README_ETHERNET_SETUP.md  ← Start reading here
+  - INDEX.md
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 NEXT STEP:
+
+  Read this file:  cat ~/rosattempt/README_ETHERNET_SETUP.md
+  
+  Then run this:   cd ~/rosattempt && sudo ./setup_ethernet.sh
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Created: November 13, 2025
+Platform: Raspberry Pi 5 + Ubuntu 25.10
+Hardware: IWR1443 + DCA1000 EVM
+
